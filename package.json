@@ -1,0 +1,57 @@
+{
+  "name": "@supremeai/sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for SUPREME AI: chat and autonomous agent runs over a typed streaming interface.",
+  "keywords": [
+    "supremeai",
+    "ai",
+    "llm",
+    "chat",
+    "agents",
+    "sdk",
+    "streaming",
+    "nepal"
+  ],
+  "homepage": "https://supremeai.services",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SupremeAIX/supremeai-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SupremeAIX/supremeai-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "SUPREME AI Pvt. Ltd. <support@supremeai.services>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11"
+  },
+  "private": false
+}
