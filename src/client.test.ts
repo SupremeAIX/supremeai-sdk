@@ -180,6 +180,25 @@ describe('SupremeAI', () => {
     await expect(supreme.chat({ messages: [] })).rejects.toThrow(/upstream died/);
   });
 
+  it('reads usage with a GET and no body', async () => {
+    const report = { object: 'usage', balance: { credits: 120, tokens: 0, total: 120, tier: 'free', available: 120 } };
+    const f = vi.fn(async () => new Response(JSON.stringify(report), { status: 200 })) as unknown as typeof fetch;
+
+    const usage = await new SupremeAI(opts(f)).usage();
+
+    expect(usage.balance?.credits).toBe(120);
+    const [url, init] = (f as any).mock.calls[0];
+    expect(url).toBe('https://example.test/api/setu/v1/usage');
+    expect(init.method).toBe('GET');
+    expect(init.body).toBeUndefined();
+    expect((init.headers as any).Authorization).toBe('Bearer sk-supreme-test');
+  });
+
+  it('maps a rejected key on usage to an auth error', async () => {
+    const f = vi.fn(async () => new Response('{"error":{"message":"Invalid API key"}}', { status: 401 })) as unknown as typeof fetch;
+    await expect(new SupremeAI(opts(f)).usage()).rejects.toThrow(SupremeAuthError);
+  });
+
   describe('error mapping', () => {
     const failing = (status: number, headers: Record<string, string> = {}) =>
       vi.fn(async () => new Response('nope', { status, headers })) as unknown as typeof fetch;

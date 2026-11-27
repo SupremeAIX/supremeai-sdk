@@ -17,6 +17,7 @@ export type {
   ChatParams,
   AgentParams,
   SupremeResult,
+  UsageReport,
   SupremeStreamEvent,
   TokenEvent,
   ToolCallEvent,

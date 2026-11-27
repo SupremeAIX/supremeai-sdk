@@ -6,6 +6,7 @@ import type {
   SupremeClientOptions,
   SupremeResult,
   SupremeStreamEvent,
+  UsageReport,
 } from './types.js';
 
 const DEFAULT_BASE_URL = 'https://supremeai.services';
@@ -14,6 +15,7 @@ const DEFAULT_TIMEOUT_MS = 300_000;
 export const DEFAULT_CHAT_MODEL = 'supreme-chat';
 /** Public, OpenAI-compatible chat endpoint. Accepts API keys, unlike the app's /api/chat. */
 const CHAT_PATH = '/api/setu/v1/chat/completions';
+const USAGE_PATH = '/api/setu/v1/usage';
 
 /**
  * Client for the SUPREME AI platform.
@@ -102,6 +104,19 @@ export class SupremeAI {
   }
 
   // -------------------------------------------------------------------------
+  // Account
+  // -------------------------------------------------------------------------
+
+  /**
+   * Credit balance, plan, and this key's spend and caps. Costs no credits, so
+   * it also works as a "is this key valid?" check.
+   */
+  async usage(options: { signal?: AbortSignal } = {}): Promise<UsageReport> {
+    const response = await this.request('GET', USAGE_PATH, undefined, options.signal);
+    return (await response.json()) as UsageReport;
+  }
+
+  // -------------------------------------------------------------------------
   // Internals
   // -------------------------------------------------------------------------
 
@@ -132,9 +147,14 @@ export class SupremeAI {
     });
   }
 
-  private async post(
+  private post(path: string, body: Record<string, unknown>, signal?: AbortSignal): Promise<Response> {
+    return this.request('POST', path, body, signal);
+  }
+
+  private async request(
+    method: 'GET' | 'POST',
     path: string,
-    body: Record<string, unknown>,
+    body: Record<string, unknown> | undefined,
     signal?: AbortSignal,
   ): Promise<Response> {
     // Own timer, linked to the caller's signal so either can cancel.
@@ -146,13 +166,14 @@ export class SupremeAI {
     let response: Response;
     try {
       response = await this.fetchImpl(`${this.baseUrl}${path}`, {
-        method: 'POST',
+        method,
         headers: {
-          'Content-Type': 'application/json',
           Authorization: `Bearer ${this.apiKey}`,
-          Accept: 'text/event-stream',
+          ...(body
+            ? { 'Content-Type': 'application/json', Accept: 'text/event-stream' }
+            : { Accept: 'application/json' }),
         },
-        body: JSON.stringify(body),
+        body: body ? JSON.stringify(body) : undefined,
         signal: controller.signal,
       });
     } catch (err: any) {

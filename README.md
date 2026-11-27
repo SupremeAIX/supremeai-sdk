@@ -111,6 +111,18 @@ for await (const event of supreme.agentStream({ goal, sessionId })) {
 await supreme.agent({ goal, sessionId, planner: 'dag' });
 ```
 
+## 4. Credits and usage
+
+Check your balance and this key's spending. This call is free, so it is also a quick way to test that a key works.
+
+```ts
+const usage = await supreme.usage();
+
+console.log(usage.balance?.credits); // credits left
+console.log(usage.balance?.tier);    // your plan
+console.log(usage.key?.spend_month_credits); // what this key spent this month
+```
+
 ## Errors
 
 Every failure is a typed error, so you can react to the kind of problem:

@@ -165,6 +165,34 @@ export type SupremeStreamEvent =
   | StreamErrorEvent
   | DoneEvent;
 
+/**
+ * What the calling key has used and may still spend (`GET /api/setu/v1/usage`).
+ * Field names match the API response. Calling it costs no credits.
+ */
+export interface UsageReport {
+  object: 'usage';
+  principal: { type: string; key_id: string | null; project_id: string | null };
+  /** Per-key spend and caps; null for sessions. */
+  key: {
+    id: string;
+    spend_month_credits: number;
+    spend_total_credits: number;
+    monthly_cap_credits: number | null;
+    total_cap_credits: number | null;
+    remaining_month_credits: number | null;
+    remaining_total_credits: number | null;
+  } | null;
+  account: {
+    total_requests: number;
+    total_tokens: number;
+    requests_7d: number;
+    requests_7d_change_pct: number | null;
+    last_request_at: string | null;
+  };
+  /** Credit balance and plan; null when the server could not read it. */
+  balance: { credits: number; tokens: number; total: number; tier: string; available: number } | null;
+}
+
 /** Aggregated result of a non-streaming call. */
 export interface SupremeResult {
   /** Full assistant text, concatenated from every token frame. */
