@@ -15,7 +15,14 @@ Works in Node.js 18+ and any runtime with `fetch` (browsers, Deno, Bun, edge fun
 
 ## 1. Get an API key
 
-Sign in at [supremeai.services](https://supremeai.services), open **API keys** (`/api-keys`) and create a key. It starts with `sk-supreme-`. Keep it secret: put it in an environment variable, never in code you share or ship to a browser.
+Sign in at [supremeai.services](https://supremeai.services) and create a key. There are two kinds:
+
+| Key | Where to create it | Works for |
+|---|---|---|
+| Project key (`sup_live_…`) | **API keys** page (`/api-keys`) | Chat and usage |
+| Personal key (`sk-supreme-…`) | **Settings → API Keys** | Chat, usage and agent runs |
+
+Keep it secret: put it in an environment variable, never in code you share or ship to a browser. If a key was ever pasted somewhere public, delete it and create a new one.
 
 Usage is paid from your SUPREME AI credits, and your plan decides which models you may use.
 

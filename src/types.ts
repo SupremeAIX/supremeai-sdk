@@ -8,9 +8,10 @@
 
 export interface SupremeClientOptions {
   /**
-   * A SUPREME API key (`sk-supreme-…`) or a Firebase ID token. Both are sent
-   * as `Authorization: Bearer <token>`; the platform distinguishes them by the
-   * `sk-supreme-` prefix and resolves scopes, tier and spend caps from the key.
+   * A SUPREME AI key: a project key (`sup_live_…`, chat and usage) or a
+   * personal key (`sk-supreme-…`, also agent runs). A Firebase ID token works
+   * too. Sent as `Authorization: Bearer <token>`; the platform tells them apart
+   * by prefix and resolves scopes, tier and spend caps from the key.
    */
   apiKey: string;
   /** Defaults to `https://supremeai.services`. Point at `http://localhost:3000` for local dev. */
