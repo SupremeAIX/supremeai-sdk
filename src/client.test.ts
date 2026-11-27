@@ -181,7 +181,7 @@ describe('SupremeAI', () => {
   });
 
   it('reads usage with a GET and no body', async () => {
-    const report = { object: 'usage', balance: { credits: 120, tokens: 0, total: 120, tier: 'free', available: 120 } };
+    const report = { object: 'usage', balance: { credits: 120, tokens: 0, total: 120, tier: 'free', available: true } };
     const f = vi.fn(async () => new Response(JSON.stringify(report), { status: 200 })) as unknown as typeof fetch;
 
     const usage = await new SupremeAI(opts(f)).usage();

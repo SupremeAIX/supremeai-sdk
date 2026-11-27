@@ -191,7 +191,18 @@ export interface UsageReport {
     last_request_at: string | null;
   };
   /** Credit balance and plan; null when the server could not read it. */
-  balance: { credits: number; tokens: number; total: number; tier: string; available: number } | null;
+  balance: {
+    /** Credits you can spend. */
+    credits: number;
+    /** Token allowance, when your plan has one. */
+    tokens: number;
+    /** credits + tokens. */
+    total: number;
+    /** Your plan, e.g. `free`, `pro`. */
+    tier: string;
+    /** Whether the balance could be read (not an amount). */
+    available: boolean;
+  } | null;
 }
 
 /** Aggregated result of a non-streaming call. */

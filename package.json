@@ -1,6 +1,6 @@
 {
   "name": "@supremeai/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official TypeScript SDK for SUPREME AI: chat and autonomous agent runs over a typed streaming interface.",
   "keywords": [
     "supremeai",
