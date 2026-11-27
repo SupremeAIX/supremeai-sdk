@@ -63,18 +63,9 @@ for await (const event of supreme.chatStream({ messages })) {
 }
 ```
 
-### Already using the OpenAI SDK?
+### Using other tools?
 
-The chat API is OpenAI-compatible, so you can also point the OpenAI SDK at it:
-
-```ts
-import OpenAI from 'openai';
-
-const client = new OpenAI({
-  apiKey: process.env.SUPREME_API_KEY,
-  baseURL: 'https://supremeai.services/api/setu/v1',
-});
-```
+The chat API also works with OpenAI-compatible tools and libraries: set the base URL to `https://supremeai.services/api/setu/v1` and use your SUPREME AI key.
 
 ## 3. Agent runs
 
