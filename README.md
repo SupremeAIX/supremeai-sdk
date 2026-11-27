@@ -19,7 +19,7 @@ Sign in at [supremeai.services](https://supremeai.services) and create a key. Th
 
 | Key | Where to create it | Works for |
 |---|---|---|
-| Project key (`sup_live_…`) | **API keys** page (`/api-keys`) | Chat and usage |
+| Project key (`sup_live_…`) | [This link](https://supremeai.services/setu/keys?preset=sdk) (opens the form with Chat and Usage allowed) | Chat and usage |
 | Personal key (`sk-supreme-…`) | **Settings → API Keys** | Chat, usage and agent runs |
 
 Keep it secret: put it in an environment variable, never in code you share or ship to a browser. If a key was ever pasted somewhere public, delete it and create a new one.
